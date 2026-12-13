@@ -1,0 +1,20 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>言葉で最大化しろ！</title><link rel="stylesheet" href="style.css"><main><header><h1>言葉で最大化しろ！</h1></header>
+<section id="players" class="intro" hidden>
+<form id="profile">
+<h2><label for="nickname">名前を入力してね</label></h2>
+<input id="nickname" maxlength="20" required autocomplete="off" placeholder="プレイヤー名（20文字まで）">
+<section id="tutorial" aria-label="チュートリアル"><p id="step"></p>
+<div aria-live="polite"><h2 id="slideTitle"></h2><p id="slideText"></p><p id="sample"></p></div>
+<div class="slide-nav"><button type="button" id="back">前へ</button><button type="button" id="forward">次へ</button></div></section>
+<button class="primary" type="submit">スタート</button><button type="button" id="cancelStart">やっぱりやめる</button></form></section>
+<section id="entry" hidden><h2>今回のお題</h2><strong id="topic"></strong><p>異なる単語を二つ入力してください。</p><form id="play">
+<label for="b">一つ目の単語</label><div class="field"><input id="b" maxlength="100" required><output id="bm"></output></div><small id="bn" role="status"></small>
+<label for="c">二つ目の単語</label><div class="field"><input id="c" maxlength="100" required><output id="cm"></output></div><small id="cn" role="status"></small>
+<button class="primary" id="judge" >判定する</button></form></section>
+<div id="result" hidden><div class="layout"><section class="lab"><h2>今回の四面体</h2><canvas id="plot" aria-label="原点と三つの単語を頂点とする四面体"></canvas><small>ドラッグで回転 · スクロールで拡大縮小</small></section><section class="result-card">
+<h2 id="resultName"></h2>
+<p class="score-label">体積スコア</p>
+<div class="result-score"><strong id="score"></strong><span id="position"></span></div>
+<dl class="result-words"><dt>お題</dt><dd id="resultTopic"></dd><dt>入力①</dt><dd id="resultB"></dd><dt>入力②</dt><dd id="resultC"></dd></dl>
+<div class="result-actions"><button id="again" class="primary">もう一度遊ぶ</button><button id="toHome">ホーム画面に戻る</button></div>
+</section></div></div><p id="error" role="alert"></p><section id="ranking"><div id="home"><p>3つの意味ベクトルを用いて、意味空間に大きな四面体を作ろう。</p><button id="start" class="primary">ゲームを始める</button></div><div class="bar"><h2>ランキング</h2><button id="resetBoard" type="button">リセット</button></div><p>上位10組を表示します。<br>長さ1の三つのベクトルが互いに直交するとき、四面体の体積は理論上の最大値 1/6（約0.166667）に達します。</p><div class="scores"><table><thead><tr><th>順位</th><th>プレイヤー名</th><th>お題</th><th>入力①</th><th>入力②</th><th>体積</th></tr></thead><tbody id="board"></tbody></table></div></section></main><script type="module" src="app.js"></script></html>
